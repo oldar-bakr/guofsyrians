@@ -53,7 +53,7 @@ export function MaintenanceManager() {
     setSaving(true);
     const { data, error } = await supabase.from("app_settings").update({ ...next, updated_at: new Date().toISOString() }).eq("id", 1).select("maintenance, maintenance_message").maybeSingle();
     setSaving(false);
-    if (error || !data) return toast.error("تعذر الحفظ");
+    if (error || !data) { toast.error("تعذر الحفظ"); return; }
     setS(data);
     toast.success(data.maintenance ? "تم تفعيل وضع الإنشاء" : "التطبيق متاح للجميع");
   }
