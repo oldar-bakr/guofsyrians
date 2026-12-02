@@ -39,3 +39,4 @@
 - The public landing keeps its existing authentication redirects and shared contact source; visual changes must preserve separate contribution and business entry points.
 - LoadingSkeleton/TableSkeleton share initial-load placeholders with the router fallback; keep cached content visible during refreshes and retain action progress indicators.
 - Business mobile header holds store identity; bottom navigation floats for scanner access. Dialogs retain focus.
+- Maintenance mode is one app_settings row read via app_maintenance_status() and enforced by MaintenanceGate in __root for every page except /admin and sign-in; only admins bypass it, so the closed screen can't be skipped by direct links.

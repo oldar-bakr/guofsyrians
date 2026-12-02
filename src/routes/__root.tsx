@@ -1,3 +1,4 @@
+import { MaintenanceGate } from "@/components/Maintenance";
 import { Toaster } from "@/components/ui/sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
@@ -122,7 +123,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <MaintenanceGate><Outlet /></MaintenanceGate>
       <Toaster />
     </QueryClientProvider>
   );

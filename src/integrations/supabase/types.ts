@@ -748,6 +748,13 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      app_maintenance_status: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          maintenance: boolean
+          maintenance_message: string
+        }[]
+      }
       business_is_approved: { Args: { _business_id: string }; Returns: boolean }
       can_edit_content: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
