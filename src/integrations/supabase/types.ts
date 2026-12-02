@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_settings: {
+        Row: {
+          id: number
+          maintenance: boolean
+          maintenance_message: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          maintenance?: boolean
+          maintenance_message?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: number
+          maintenance?: boolean
+          maintenance_message?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       assistant_messages: {
         Row: {
           answer: string

@@ -1,3 +1,4 @@
+import { MaintenanceManager } from "@/components/Maintenance";
 import { LoadingSkeleton,TableSkeleton } from "@/components/LoadingSkeleton";
 import { CityUniversitySelect } from "@/components/CityUniversitySelect";
 import { CourseQuizManager } from "@/components/CourseQuiz";
@@ -49,7 +50,7 @@ function Admin() {
   const [email, setEmail] = useState("");
   const [myId, setMyId] = useState("");
   const { section } = Route.useSearch();
-  const tab = section === "users" && state !== "admin" ? "news" : section ?? "news";
+  const tab = (section === "users" || section === "maintenance") && state !== "admin" ? "news" : section ?? "news";
 
   useEffect(() => {
     (async () => {
@@ -88,7 +89,7 @@ function Admin() {
 
   return (
     <AdminLayout section={tab} role={state} email={email} onSignOut={signOut}>
-        {tab === "complaints" ? <ComplaintsManager /> : tab === "users" ? <UsersManager myId={myId} /> : tab === "activity" ? <ActivityManager /> : tab === "businesses" ? <BusinessesManager /> : <SectionManager key={tab} table={tab} />}
+        {tab === "maintenance" ? <MaintenanceManager /> : tab === "complaints" ? <ComplaintsManager /> : tab === "users" ? <UsersManager myId={myId} /> : tab === "activity" ? <ActivityManager /> : tab === "businesses" ? <BusinessesManager /> : <SectionManager key={tab} table={tab} />}
     </AdminLayout>
   );
 }

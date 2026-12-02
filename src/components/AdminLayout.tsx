@@ -1,14 +1,14 @@
 import { Link } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Newspaper, CalendarDays, GraduationCap, Award, Tag, ShoppingBag, Building2, BookOpen, UsersRound, Activity, MessageSquare, Store, PanelRightClose, PanelRightOpen, Menu, ArrowUpLeft, LogOut, ChevronLeft, type LucideIcon } from "lucide-react";
+import { Newspaper, CalendarDays, GraduationCap, Award, Tag, ShoppingBag, Building2, BookOpen, UsersRound, Activity, MessageSquare, Store, PanelRightClose, PanelRightOpen, Menu, ArrowUpLeft, LogOut, ChevronLeft, Construction, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { sections, type ContentTable } from "@/lib/content";
 import logo from "@/assets/union-logo.png.asset.json";
 
-export type AdminSection = ContentTable | "complaints" | "activity" | "businesses" | "users";
-export const adminSectionKeys = [...Object.keys(sections), "complaints", "activity", "businesses", "users"];
+export type AdminSection = ContentTable | "complaints" | "activity" | "businesses" | "users" | "maintenance";
+export const adminSectionKeys = [...Object.keys(sections), "complaints", "activity", "businesses", "users", "maintenance"];
 const groups: { label: string; items: { key: AdminSection; label: string; icon: LucideIcon }[] }[] = [
   { label: "المحتوى والخدمات", items: [
     { key: "news", label: sections.news.label, icon: Newspaper },
@@ -25,6 +25,7 @@ const groups: { label: string; items: { key: AdminSection; label: string; icon: 
     { key: "activity", label: "نشاط الطلاب", icon: Activity },
     { key: "complaints", label: "الشكاوى والملاحظات", icon: MessageSquare },
     { key: "users", label: "المستخدمون والصلاحيات", icon: UsersRound },
+    { key: "maintenance", label: "وضع الإنشاء", icon: Construction },
   ] },
 ];
 
@@ -36,7 +37,7 @@ export function AdminLayout({ section, role, email, onSignOut, children }: { sec
     return <nav aria-label="أقسام الإدارة" className="min-h-0 flex-1 overflow-y-auto px-3 py-3">
       {groups.map(group => <div key={group.label} className="mb-5">
         {!mini && <p className="mb-2 px-3 text-[11px] font-bold text-muted-foreground">{group.label}</p>}
-        <div className="space-y-1">{group.items.filter(item => role === "admin" || item.key !== "users").map(item => {
+        <div className="space-y-1">{group.items.filter(item => role === "admin" || (item.key !== "users" && item.key !== "maintenance")).map(item => {
           const selected = item.key === section;
           const link = <Button asChild variant="ghost" className={`h-11 w-full rounded-lg ${mini ? "justify-center px-0" : "justify-start px-3"} ${selected ? "bg-secondary font-bold text-primary hover:bg-secondary" : "text-muted-foreground hover:text-foreground"}`}><Link to="/admin" search={{ section: item.key }} aria-label={item.label} aria-current={selected ? "page" : undefined} onClick={() => setMobileOpen(false)}><item.icon className="size-5! shrink-0" />{!mini && <><span className="min-w-0 whitespace-normal text-start leading-5">{item.label}</span>{selected && <ChevronLeft className="ms-auto size-3.5! shrink-0" />}</>}</Link></Button>;
           return mini ? <Tooltip key={item.key}><TooltipTrigger asChild>{link}</TooltipTrigger><TooltipContent side="left">{item.label}</TooltipContent></Tooltip> : <div key={item.key}>{link}</div>;

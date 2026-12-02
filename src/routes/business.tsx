@@ -1,3 +1,4 @@
+import { MaintenanceGate } from "@/components/Maintenance";
 import { LoadingSkeleton,TableSkeleton } from "@/components/LoadingSkeleton";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
@@ -29,7 +30,7 @@ export const Route = createFileRoute("/business")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: BusinessPage,
+  component: () => <MaintenanceGate><BusinessPage /></MaintenanceGate>,
 });
 
 const input = "mt-2 h-11 w-full min-w-0 rounded-lg border bg-card px-3 py-2 text-sm outline-none transition-colors focus:border-primary focus:ring-2 focus:ring-primary/15";

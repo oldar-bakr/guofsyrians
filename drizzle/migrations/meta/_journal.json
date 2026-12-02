@@ -155,6 +155,13 @@
       "when": 1795125286099,
       "tag": "0021_stop_email_based_admin_grant",
       "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796238472458,
+      "tag": "0022_app_maintenance_mode",
+      "breakpoints": true
     }
   ]
 }
