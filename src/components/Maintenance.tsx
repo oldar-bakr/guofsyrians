@@ -4,7 +4,6 @@ import { supabase } from "@/integrations/supabase/client";
 import { Switch } from "@/components/ui/switch";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Construction } from "lucide-react";
 import { toast } from "sonner";
 import logo from "@/assets/union-logo.png.asset.json";
 
@@ -44,8 +43,7 @@ export function MaintenanceGate({ children }: { children: ReactNode }) {
     <div className="grid min-h-screen place-items-center px-6 text-center">
       <div className="max-w-sm">
         <img src={logo.url} alt="شعار الاتحاد" className="mx-auto size-20 object-contain" />
-        <Construction className="mx-auto mt-6 size-10 text-accent" />
-        <h1 className="mt-3 font-display text-2xl font-bold">الموقع قيد الإنشاء</h1>
+        <h1 className="mt-6 font-display text-2xl font-bold">الموقع قيد الإنشاء</h1>
         <p className="mt-3 whitespace-pre-line text-muted-foreground">{state.message}</p>
       </div>
     </div>
