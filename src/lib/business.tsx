@@ -31,10 +31,10 @@ export function useLogoUrl(path: string | null | undefined) {
   return useQuery({
     queryKey: ["logo-url", path ?? null],
     enabled: Boolean(path),
-    staleTime: 1000 * 60 * 60,
+    staleTime: 1000 * 60 * 8,
     queryFn: async () => {
       if (!path) return null;
-      const { data } = await supabase.storage.from(LOGO_BUCKET).createSignedUrl(path, 60 * 60 * 12);
+      const { data } = await supabase.storage.from(LOGO_BUCKET).createSignedUrl(path, 600);
       if (data?.signedUrl) return data.signedUrl;
       const res = await getApprovedLogoUrl({ data: { path } });
       return res.url;

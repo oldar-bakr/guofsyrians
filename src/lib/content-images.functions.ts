@@ -31,7 +31,7 @@ export const getVisibleContentImages = createServerFn({ method: "POST" })
     const paths = data.paths.filter((path) => allowed.has(path));
     if (!paths.length) return data.paths.map(() => "");
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: signed, error } = await supabaseAdmin.storage.from("content-images").createSignedUrls(paths, 3600);
+    const { data: signed, error } = await supabaseAdmin.storage.from("content-images").createSignedUrls(paths, 300);
     if (error) throw new Error("تعذّر تحميل الصور");
     return data.paths.map((path) => signed?.find((item) => item.path === path)?.signedUrl ?? "");
   });

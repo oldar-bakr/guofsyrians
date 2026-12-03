@@ -43,7 +43,7 @@ export const listComplaints = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     return Promise.all(data.map(async row => {
       const { data: profile } = row.user_id ? await context.supabase.from("profiles").select("full_name").eq("id", row.user_id).maybeSingle() : { data: null };
-      const signed = row.attachment_path ? await supabaseAdmin.storage.from("complaint-media").createSignedUrl(row.attachment_path, 300, { download: row.attachment_name ?? "attachment" }) : null;
+      const signed = row.attachment_path ? await supabaseAdmin.storage.from("complaint-media").createSignedUrl(row.attachment_path, 60, { download: row.attachment_name ?? "attachment" }) : null;
       return { ...row, student_name: row.anonymous ? null : profile?.full_name ?? "طالب", attachment_url: signed?.data?.signedUrl ?? null };
     }));
   });

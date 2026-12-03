@@ -11,7 +11,7 @@ function useImages(paths: string[]) {
     queryKey: ["content-images", paths],
     queryFn: () => resolveContentImages(paths),
     enabled: paths.length > 0,
-    staleTime: 30 * 60 * 1000,
+    staleTime: 4 * 60 * 1000,
     gcTime: 30 * 60 * 1000,
   });
 }

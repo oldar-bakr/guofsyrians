@@ -25,7 +25,7 @@ async function findStudent(admin: any, code: string) {
   const clean = code.trim().toUpperCase();
   // Exact match only (no wildcards); the code comes from the student's own QR card.
   if (!/^[A-Z0-9-]{4,40}$/.test(clean)) throw new Error("رمز الطالب غير صالح");
-  const { data: p } = await admin.from("profiles").select("*").eq("member_code", clean).maybeSingle();
+  const { data: p } = await admin.from("profiles").select("id, full_name, university, faculty, city, member_code, membership_active, membership_expires, avatar_url").eq("member_code", clean).maybeSingle();
   if (!p) throw new Error("لم يتم العثور على طالب بهذا الرمز");
   const { data: u } = await admin.auth.admin.getUserById(p.id);
   const banned = !!u?.user && !!(u.user as any).banned_until && new Date((u.user as any).banned_until) > new Date();
@@ -100,9 +100,10 @@ export const getApprovedLogoUrl = createServerFn({ method: "POST" })
   })
   .handler(async ({ data, context }) => {
     const { data: b } = await context.supabase
-      .from("businesses").select("id").eq("logo_url", data.path).eq("status", "approved").eq("active", true).maybeSingle();
-    if (!b) return { url: null as string | null };
+      .from("businesses").select("id, owner_id").eq("logo_url", data.path).eq("status", "approved").eq("active", true).maybeSingle();
+    // Only sign files inside the store owner's own folder, so a logo_url pointing elsewhere is refused.
+    if (!b || !data.path.startsWith(`${b.owner_id}/`)) return { url: null as string | null };
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { data: s } = await supabaseAdmin.storage.from("business-logos").createSignedUrl(data.path, 60 * 60 * 12);
+    const { data: s } = await supabaseAdmin.storage.from("business-logos").createSignedUrl(data.path, 600);
     return { url: s?.signedUrl ?? null };
   });

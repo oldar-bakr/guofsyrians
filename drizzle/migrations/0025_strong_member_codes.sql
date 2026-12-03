@@ -1,0 +1,2 @@
+ALTER TABLE public.profiles ALTER COLUMN member_code SET DEFAULT ('GUSS-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 16)));
+UPDATE public.profiles SET member_code = 'GUSS-' || upper(substr(replace(gen_random_uuid()::text, '-', ''), 1, 16)) WHERE member_code !~ '^GUSS-[0-9A-F]{16}$';
